@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Texs Mart Unit 05 - Premium Fashion Store</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #eef2ff, #f8fafc, #dbeafe);
+        color: #222;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* NAVBAR */
+
+      nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 70px;
+        background: #0f172a;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo {
+        color: #38bdf8;
+        font-size: 32px;
+        font-weight: bold;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #38bdf8;
+      }
+
+      .icons {
+        display: flex;
+        gap: 20px;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      /* HERO */
+
+      .hero {
+        height: 90vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+        background:
+          linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
+          url("https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1400&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 70px;
+        margin-bottom: 20px;
+      }
+
+      .hero span {
+        color: #38bdf8;
+      }
+
+      .hero p {
+        width: 70%;
+        font-size: 22px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        padding: 15px 35px;
+        border: none;
+        border-radius: 40px;
+        background: #38bdf8;
+        color: black;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.4s;
+      }
+
+      .btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 10px 20px rgba(56, 189, 248, 0.5);
+      }
+
+      /* SECTION TITLE */
+
+      .section-title {
+        text-align: center;
+        margin: 70px 0 40px;
+        font-size: 42px;
+        color: #0f172a;
+      }
+
+      .section-title span {
+        color: #38bdf8;
+      }
+
+      /* PRODUCTS */
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        padding: 20px 60px 70px;
+      }
+
+      .discount-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: #ef4444;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        z-index: 2;
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+      }
+
+      .card {
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: 0.4s;
+        position: relative;
+      }
+
+      .card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      .card img {
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 20px;
+      }
+
+      .card-content h3 {
+        margin-bottom: 10px;
+        color: #0f172a;
+      }
+
+      .price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 15px 0;
+      }
+
+      .price h2 {
+        color: #38bdf8;
+      }
+
+      .old-price {
+        text-decoration: line-through;
+        color: gray;
+        font-size: 15px;
+      }
+
+      .rating {
+        color: orange;
+        margin-bottom: 15px;
+      }
+
+      .buy-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #0f172a;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .buy-btn:hover {
+        background: #38bdf8;
+        color: black;
+      }
+
+      /* OFFER SECTION */
+
+      .offer {
+        margin: 50px 60px;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: white;
+        border-radius: 30px;
+        padding: 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+
+      .offer h1 {
+        font-size: 50px;
+        margin-bottom: 15px;
+      }
+
+      .offer p {
+        line-height: 1.8;
+        color: #d1d5db;
+        max-width: 600px;
+      }
+
+      /* FOOTER */
+
+      footer {
+        background: #0f172a;
+        color: white;
+        text-align: center;
+        padding: 30px;
+        margin-top: 40px;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 900px) {
+        nav {
+          flex-direction: column;
+          gap: 20px;
+          padding: 20px;
+        }
+
+        .hero h1 {
+          font-size: 42px;
+        }
+
+        .hero p {
+          width: 100%;
+          font-size: 18px;
+        }
+
+        .products {
+          padding: 20px;
+        }
+
+        .offer {
+          margin: 20px;
+          padding: 30px;
+        }
+
+        .offer h1 {
+          font-size: 35px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <nav>
+      <div class="logo">Texs Mart Unit 05</div>
+
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#women">Women</a></li>
+        <li><a href="#men">Men</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#materials">Materials</a></li>
+      </ul>
+
+      <div class="icons">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-user"></i>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <h1>Welcome to <span>Texs Mart</span></h1>
+
+      <p>
+        Explore premium fashion collections for men, women, and children.
+        Discover trending styles, quality materials, affordable pricing, and
+        modern fashion with amazing discounts.
+      </p>
+
+      <button class="btn">Shop Now</button>
+    </section>
+
+    <!-- WOMEN SECTION -->
+
+    <h1 class="section-title" id="women">Women's <span>Collection</span></h1>
+
+    <section class="products">
+      <div class="card">
+        <div class="discount-badge">55% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Luxury Fashion Outfit</h3>
+
+          <div class="rating">★★★★★ (5.0)</div>
+
+          <div class="price">
+            <h2>₹2,499</h2>
+            <span class="old-price">₹4,999</span>
+          </div>
+
+          <button class="buy-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="discount-badge">40% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Elegant Red Dress</h3>
+
+          <div class="rating">★★★★☆ (4.5)</div>
+
+          <div class="price">
+            <h2>₹1,999</h2>
+            <span class="old-price">₹2,499</span>
+          </div>
+
+          <button class="buy-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="discount-badge">40% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Stylish Casual Wear</h3>
+
+          <div class="rating">★★★★★ (5.0)</div>
+
+          <div class="price">
+            <h2>₹1,499</h2>
+            <span class="old-price">₹1,899</span>
+          </div>
+
+          <button class="buy-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEN SECTION -->
+
+    <h1 class="section-title" id="men">Men's <span>Collection</span></h1>
+
+    <section class="products">
+      <div class="card">
+        <div class="discount-badge">40% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Premium Black Jacket</h3>
+
+          <div class="rating">★★★★☆ (4.3)</div>
+
+          <div class="price">
+            <h2>₹2,299</h2>
+            <span class="old-price">₹2,999</span>
+          </div>
+
+          <button class="buy-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="discount-badge">40% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Classic Formal Shirt</h3>
+
+          <div class="rating">★★★★★ (4.9)</div>
+
+          <div class="price">
+            <h2>₹1,299</h2>
+            <span class="old-price">₹1,699</span>
+          </div>
+
+          <button class="buy-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHILDREN SECTION -->
+
+    <h1 class="section-title" id="children">Children's <span>Fashion</span></h1>
+
+    <section class="products">
+      <div class="card">
+        <div class="discount-badge">40% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Kids Party Wear</h3>
+
+          <div class="rating">★★★★☆ (4.6)</div>
+
+          <div class="price">
+            <h2>₹999</h2>
+            <span class="old-price">₹1,299</span>
+          </div>
+
+          <button class="buy-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="discount-badge">40% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Comfort Kids T-Shirt</h3>
+
+          <div class="rating">★★★★★ (4.8)</div>
+
+          <div class="price">
+            <h2>₹699</h2>
+            <span class="old-price">₹999</span>
+          </div>
+
+          <button class="buy-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIALS SECTION -->
+
+    <h1 class="section-title" id="materials">
+      Clothing <span>Materials</span>
+    </h1>
+
+    <section class="products">
+      <div class="card">
+        <div class="discount-badge">40% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Cotton Fabric</h3>
+
+          <div class="rating">★★★★★ (5.0)</div>
+
+          <div class="price">
+            <h2>₹499 / Meter</h2>
+            <span class="old-price">₹699</span>
+          </div>
+
+          <button class="buy-btn">Buy Material</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="discount-badge">40% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Silk Premium Fabric</h3>
+
+          <div class="rating">★★★★☆ (4.7)</div>
+
+          <div class="price">
+            <h2>₹1,299 / Meter</h2>
+            <span class="old-price">₹1,699</span>
+          </div>
+
+          <button class="buy-btn">Buy Material</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFER -->
+
+    <section class="offer">
+      <div>
+        <h1>50% OFF Summer Sale</h1>
+
+        <p>
+          Grab exclusive fashion deals on premium collections. Limited period
+          offer available only at Texs Mart Unit 05. Upgrade your wardrobe with
+          stylish and affordable clothing.
+        </p>
+      </div>
+
+      <button class="btn">Explore Offers</button>
+    </section>
+
+    <!-- FOOTER -->
+
+    <!-- GALLERY -->
+
+    <h1 class="section-title">Trending <span>Fashion Gallery</span></h1>
+
+    <section class="products">
+      <div class="card">
+        <div class="discount-badge">70% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1495385794356-15371f348c31?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Premium Hoodie</h3>
+
+          <div class="rating">★★★★★ (4.9)</div>
+
+          <div class="price">
+            <h2>₹1,199</h2>
+            <span class="old-price">₹3,999</span>
+          </div>
+
+          <button class="buy-btn">Shop Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="discount-badge">45% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Modern Women's Style</h3>
+
+          <div class="rating">★★★★☆ (4.5)</div>
+
+          <div class="price">
+            <h2>₹1,899</h2>
+            <span class="old-price">₹3,299</span>
+          </div>
+
+          <button class="buy-btn">Shop Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="discount-badge">60% OFF</div>
+        <img
+          src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=900&auto=format&fit=crop"
+        />
+
+        <div class="card-content">
+          <h3>Men Casual Collection</h3>
+
+          <div class="rating">★★★★★ (5.0)</div>
+
+          <div class="price">
+            <h2>₹1,499</h2>
+            <span class="old-price">₹3,899</span>
+          </div>
+
+          <button class="buy-btn">Shop Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>© 2026 Texs Mart Unit 05 | Premium Fashion Store</footer>
+  </body>
+</html>
